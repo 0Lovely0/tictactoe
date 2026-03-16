@@ -1,0 +1,101 @@
+/* 1. Reset & Base Styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box; /* Prevents padding from breaking layout */
+}
+
+body {
+  background-color: #bfacaa;
+  text-align: center;
+  font-family: sans-serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+/* 2. Layout Container */
+.container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 2rem 0;
+}
+
+/* 3. The Game Board */
+.game {
+  height: 80vmin; /* Larger for better mobile visibility */
+  width: 80vmin;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 2vmin;
+}
+
+/* 4. The Individual Boxes */
+.box {
+  height: 24vmin;
+  width: 24vmin;
+  border-radius: 12px;
+  border: none;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+  font-size: 10vmin;
+  background-color: antiquewhite;
+  color: #333;
+  transition: all 0.2s ease; /* Smooth hover effect */
+}
+
+.box:hover {
+  background-color: #fdf5e6;
+  transform: translateY(-2px);
+  border: 2px solid greenyellow;
+}
+
+/* 5. Buttons (Consolidated) */
+#reset, #newgame {
+  padding: 0.8rem 1.5rem;
+  font-size: 1.1rem;
+  border-radius: 8px;
+  background-color: #312f2f;
+  color: whitesmoke;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: 0.3s;
+  margin-top: 1rem;
+}
+
+#reset:hover, #newgame:hover {
+  border-color: #ff4d4d;
+  background-color: #1a1a1a;
+}
+
+/* 6. Messages */
+.msg {
+  font-size: clamp(1.5rem, 8vw, 2.5rem); /* Responsive font size */
+  font-weight: bold;
+  color: #2b933a;
+  margin-bottom: 1rem;
+  text-align: center;
+}
+
+.hide {
+  display: none;
+}
+
+/* 7. Tablet & Desktop Adjustment */
+@media (min-width: 768px) {
+  .game {
+    height: 60vmin;
+    width: 60vmin;
+  }
+  .box {
+    height: 18vmin;
+    width: 18vmin;
+    font-size: 8vmin;
+  }
+}
